@@ -32,7 +32,10 @@
 
   <main>
     <section class="hero" aria-label="Discover Bali">
-      <div class="hero-image" role="img" aria-label="Sunrise over a lush Balinese landscape"></div>
+      <div class="hero-image" aria-hidden="true">
+        <img class="hero-slide" src="assets/hero/original.webp" alt="" fetchpriority="high" />
+        <img class="hero-slide hero-slide-next" alt="" />
+      </div>
       <div class="hero-content wrap">
         <h1>Discover the beauty<br />of <em>Bali.</em></h1>
         <p>Explore the Island of the Gods with a local guide. Find breathtaking landscapes, hidden gems, and the island's rich living culture.</p>
@@ -151,5 +154,6 @@
   </a>
   <dialog class="lightbox" id="lightbox"><button class="lightbox-close" aria-label="Close image">×</button><img src="" alt="Expanded Bali gallery photograph"></dialog>
   <script src="script.js"></script>
+  <script src="hero-slider.js" defer></script>
 </body>
 </html>
