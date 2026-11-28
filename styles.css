@@ -49,9 +49,7 @@
 .hero-slide-next {
   opacity: 0;
   z-index: 1;
-  transition: opacity .85s ease-in-out;
 }
-.hero-slide-next.is-visible { opacity: 1; }
 @media (max-width: 760px) {
   .hero-image::after {
     background-image: linear-gradient(90deg, rgba(12,31,23,.73), rgba(12,31,23,.25)),
@@ -61,4 +59,47 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-image { animation: none; }
+}
+
+.hero-pagination {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin-inline: auto;
+}
+.hero-pagination[hidden] { display: none; }
+.hero-pagination button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hero-pagination button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: rgba(13, 35, 25, .55);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+}
+.hero-pagination button[aria-current="true"]::before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.hero-pagination button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+@media (max-width: 760px) {
+  .hero-pagination { bottom: 62px; }
 }
