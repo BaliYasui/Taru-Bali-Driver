@@ -17,7 +17,24 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="36" cy="10" r="4.5" fill="#e8b83f"/><path d="M24 4 20.5 10h7L24 4Zm-8 8h16l3 4H13l3-4Zm-5 7h26l3 5H8l3-5Zm-4 8h34l3 5H4l3-5Zm5 7h24v9H12z" fill="currentColor"/><path d="M19 34h10v9H19z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 44h42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
       <span class="brand-name">Taru Bali <span>Driver</span></span>
     </a>
-    <a class="detail-back" href="index.html#tours">← All Bali tours</a>
+    <a class="mobile-nav-cta" href="index.html#contact">Plan your trip</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <details class="nav-tours">
+        <summary>Tours <span aria-hidden="true">▾</span></summary>
+        <div class="nav-tour-links">
+          <a href="index.html#tours">All Tours</a>
+          <a href="ubud-cultural-tour.html">Ubud Cultural Tour</a>
+          <a href="east-bali-tour.html" aria-current="page">East Bali Tour</a>
+          <a href="mount-batur-volcano.html">Mount Batur Volcano</a>
+          <a href="beautiful-temple-hidden-hill.html">Beautiful Temple &amp; Hidden Hill</a>
+        </div>
+      </details>
+      <a href="index.html#destinations">Destinations</a>
+      <a href="reviews.html">Reviews</a>
+      <a class="nav-cta" href="index.html#contact" aria-label="Contact — Plan your trip">Plan your trip <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
   <main>
@@ -28,6 +45,11 @@
         <h1>East Bali<br /><em>Tour.</em></h1>
         <p>Discover East Bali's sacred temple, royal water gardens, and serene palace landscapes in one memorable day.</p>
         <a class="button button-gold" href="index.html#contact">Plan this tour <span>↗</span></a>
+        <nav class="tour-section-nav" aria-label="On this tour page">
+          <a href="#itinerary">Itinerary</a>
+          <a href="#inclusions-title">What’s included</a>
+          <a href="#enquire">Enquire</a>
+        </nav>
       </div>
     </section>
 
@@ -52,7 +74,7 @@
       </div>
     </section>
 
-    <section class="tour-itinerary section-space">
+    <section class="tour-itinerary section-space" id="itinerary">
       <div class="wrap">
         <div class="itinerary-intro">
           <span class="eyebrow">Your day in East Bali</span>
@@ -89,7 +111,7 @@
             <a href="mount-batur-vulcano.html">Mount Batur Vulcano <span>View trip ↗</span></a>
           </div>
         </nav>
-        <div class="itinerary-cta"><div><span class="eyebrow">Ready to explore?</span><h2>Make this Bali day <em>yours.</em></h2></div><a class="button button-green" href="index.html#contact">Ask about this tour <span>↗</span></a></div>
+        <div class="itinerary-cta" id="enquire"><div><span class="eyebrow">Ready to explore?</span><h2>Make this Bali day <em>yours.</em></h2></div><a class="button button-green" href="index.html#contact">Ask about this tour <span>↗</span></a></div>
       </div>
     </section>
   </main>
@@ -115,5 +137,6 @@
         .then(({ data, error }) => { if (!error && data && Number(data.amount_idr) > 0) displayPrice(Number(data.amount_idr)); });
     }
   </script>
+  <script src="navigation.js" defer></script>
 </body>
 </html>

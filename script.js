@@ -1,13 +1,3 @@
-const header = document.querySelector('.site-header');
-const menuToggle = document.querySelector('.menu-toggle');
-const mainNav = document.querySelector('.main-nav');
-
-function updateHeader() {
-  header.classList.toggle('scrolled', window.scrollY > 28);
-}
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
-
 const driverIntro = document.querySelector('.driver-intro');
 const driverObserver = new IntersectionObserver((entries, observer) => {
   if (entries[0].isIntersecting) {
@@ -16,23 +6,6 @@ const driverObserver = new IntersectionObserver((entries, observer) => {
   }
 }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
 driverObserver.observe(driverIntro);
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-  mainNav.classList.toggle('open', !isOpen);
-  header.classList.toggle('menu-open', !isOpen);
-});
-
-mainNav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Open navigation');
-    mainNav.classList.remove('open');
-    header.classList.remove('menu-open');
-  });
-});
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
