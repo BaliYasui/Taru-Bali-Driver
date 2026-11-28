@@ -162,3 +162,25 @@
     white-space: nowrap;
   }
 }
+
+.tour-detail-hero-image.tour-hero-slider {
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest);
+}
+.tour-hero-slider .hero-slide { object-position: var(--hero-position, center); }
+.tour-hero-slider .hero-slide-next { pointer-events: none; }
+.tour-hero-caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 44px 16px 42px;
+  background: linear-gradient(transparent, #10251bdb);
+  color: white;
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+.tour-hero-slider .hero-pagination { bottom: 4px; }

@@ -1,7 +1,17 @@
 const heroSlide = document.querySelector('.hero-slide');
 const nextHeroSlide = document.querySelector('.hero-slide-next');
 const originalHero = heroSlide.getAttribute('src');
-const heroFrames = [
+const tourHero = document.querySelector('.tour-hero-slider');
+const tourHeroCaption = tourHero?.querySelector('.tour-hero-caption');
+const heroFrames = tourHero ? Array.from(document.querySelectorAll('.itinerary-stop')).flatMap((stop) => {
+  const label = stop.querySelector('h3').textContent;
+  return Array.from(stop.querySelectorAll('img')).map((image, index, images) => [
+    image.getAttribute('src').replace('/s320/', '/s1200/'),
+    'center',
+    images.length === 1 ? label : image.alt,
+    image.getAttribute('src'),
+  ]);
+}) : [
   [originalHero, '', 'Original Bali landscape'],
   ['assets/hero/uluwatu.webp', '32% 48%', 'Uluwatu Temple'],
   ['assets/hero/tanah-lot.webp', '84% 52%', 'Tanah Lot Temple'],
@@ -17,6 +27,7 @@ let currentHeroFrame = 0;
 let requestedHeroFrame = 0;
 let heroChanging = false;
 let heroTimer;
+const unavailableHeroFrames = new Set();
 
 const heroDots = heroFrames.map(([, , label], index) => {
   const button = document.createElement('button');
@@ -32,8 +43,9 @@ const heroDots = heroFrames.map(([, , label], index) => {
   return button;
 });
 
-function loadHeroFrame(index) {
-  const [src, position] = heroFrames[index];
+function loadHeroFrame(index, fallback = false) {
+  const [preferred, position, , original] = heroFrames[index];
+  const src = fallback && original ? original : preferred;
   nextHeroSlide.style.setProperty('--hero-position', position);
   if (nextHeroSlide.getAttribute('src') !== src) nextHeroSlide.src = src;
 }
@@ -45,7 +57,13 @@ async function showRequestedHeroFrame() {
   const index = requestedHeroFrame;
   loadHeroFrame(index);
   try {
-    await nextHeroSlide.decode();
+    try {
+      await nextHeroSlide.decode();
+    } catch (error) {
+      if (!tourHero || heroFrames[index][0] === heroFrames[index][3]) throw error;
+      loadHeroFrame(index, true);
+      await nextHeroSlide.decode();
+    }
     if (index !== requestedHeroFrame) return;
 
     const fade = reducedHeroMotion.matches ? null : nextHeroSlide.animate(
@@ -54,8 +72,13 @@ async function showRequestedHeroFrame() {
     );
     if (fade) await fade.finished;
 
-    const [src, position] = heroFrames[index];
-    heroSlide.src = src;
+    const [, position, label] = heroFrames[index];
+    heroSlide.src = nextHeroSlide.getAttribute('src');
+    if (tourHeroCaption) {
+      heroSlide.alt = label;
+      tourHeroCaption.textContent = label;
+    }
+    unavailableHeroFrames.delete(index);
     heroSlide.style.setProperty('--hero-position', position);
     if (fade) fade.cancel();
 
@@ -63,6 +86,7 @@ async function showRequestedHeroFrame() {
     currentHeroFrame = index;
     heroDots[index].setAttribute('aria-current', 'true');
   } catch {
+    unavailableHeroFrames.add(index);
     if (requestedHeroFrame === index) requestedHeroFrame = currentHeroFrame;
   } finally {
     heroChanging = false;
@@ -77,8 +101,13 @@ function restartHeroTimer() {
 
   heroTimer = window.setInterval(() => {
     if (document.hidden || heroChanging) return;
-    requestedHeroFrame = (currentHeroFrame + 1) % heroFrames.length;
-    showRequestedHeroFrame();
+    for (let offset = 1; offset < heroFrames.length; offset++) {
+      const index = (currentHeroFrame + offset) % heroFrames.length;
+      if (unavailableHeroFrames.has(index)) continue;
+      requestedHeroFrame = index;
+      showRequestedHeroFrame();
+      break;
+    }
   }, 5000);
 }
 
